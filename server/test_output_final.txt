@@ -1,0 +1,1433 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\hp\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: E:\MY-PROJECTS\blurz routine mine version\server
+configfile: pytest.ini
+plugins: anyio-3.7.1, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/test_auth.py::test_signup PASSED                                   [  7%]
+tests/test_auth.py::test_signup_existing_email PASSED                    [ 14%]
+tests/test_auth.py::test_login_success PASSED                            [ 21%]
+tests/test_auth.py::test_login_invalid_credentials PASSED                [ 28%]
+tests/test_auth.py::test_get_me PASSED                                   [ 35%]
+tests/test_routines.py::test_create_routine FAILED                       [ 42%]
+tests/test_routines.py::test_get_routines FAILED                         [ 50%]
+tests/test_routines.py::test_get_routine_by_id FAILED                    [ 57%]
+tests/test_routines.py::test_update_routine FAILED                       [ 64%]
+tests/test_routines.py::test_delete_routine FAILED                       [ 71%]
+tests/test_tasks.py::test_create_task_for_routine FAILED                 [ 78%]
+tests/test_tasks.py::test_get_daily_tasks FAILED                         [ 85%]
+tests/test_tasks.py::test_complete_task FAILED                           [ 92%]
+tests/test_tasks.py::test_undo_complete_task FAILED                      [100%]
+
+================================== FAILURES ===================================
+_____________________________ test_create_routine _____________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Morning Routine', days_of_week={1, 2, 3, 4, 5})
+user_id = UUID('6034bfd1-de4f-471b-b301-62b0c2feab06')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F6613EB920>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...hNGZjLWRlNmQ5NDJkODMyNiIsImV4cCI6MTc3MDk5ODQ1MSwiaXNfcmVmcmVzaCI6ZmFsc2V9.WgZIYjwOURf8aIj15TXUyDTQmiR7XX2Bjp2KjCTUlWg'}
+
+    @pytest.mark.asyncio
+    async def test_create_routine(client: AsyncClient, auth_headers):
+        """
+        Test creating a new routine.
+        """
+>       response = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={
+                "name": "Morning Routine",
+                "days_of_week": [1, 2, 3, 4, 5]
+            }
+        )
+
+tests\test_routines.py:9: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Morning Routine', days_of_week={1, 2, 3, 4, 5})
+user_id = UUID('6034bfd1-de4f-471b-b301-62b0c2feab06')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:45:46,311 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:45:46,311 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:46,316 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:45:46,317 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:46,319 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:45:46,319 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:46,321 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:45:48,844 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:45:48,844 INFO sqlalchemy.engine.Engine [generated in 0.00033s] (UUID('6034bfd1-de4f-471b-b301-62b0c2feab06'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Z19Iw7bv3k2AO3/ZIDngd.0822pvEVktAcv71SCZz1CTNmnM1q6Vm', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:45:48,876 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:45:48,876 INFO sqlalchemy.engine.Engine [generated in 0.00029s] (UUID('6034bfd1-de4f-471b-b301-62b0c2feab06'),)
+2026-02-13 17:45:48,884 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:45:48,884 INFO sqlalchemy.engine.Engine [generated in 0.00088s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00033s] (UUID('6034bfd1-de4f-471b-b301-62b0c2feab06'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Z19Iw7bv3k2AO3/ZIDngd.0822pvEVktAcv71SCZz1CTNmnM1q6Vm', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00029s] (UUID('6034bfd1-de4f-471b-b301-62b0c2feab06'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00088s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:45:51,646 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:45:51,646 INFO sqlalchemy.engine.Engine [cached since 2.763s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.763s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:45:52,385 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+______________________________ test_get_routines ______________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Test Routine', days_of_week={1})
+user_id = UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F661386360>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4MjkyLTk1NzBjYzc0MDMwNyIsImV4cCI6MTc3MDk5ODQ1NywiaXNfcmVmcmVzaCI6ZmFsc2V9.6IHgg503xz46pJaChg533i5wF0UakHavtG_RuKU4Sdw'}
+
+    @pytest.mark.asyncio
+    async def test_get_routines(client: AsyncClient, auth_headers):
+        """
+        Test retrieving all routines for a user.
+        """
+        # Create a routine first
+>       await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Test Routine", "days_of_week": [1]}
+        )
+
+tests\test_routines.py:29: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Test Routine', days_of_week={1})
+user_id = UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:45:52,552 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:45:52,553 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:52,553 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:45:52,553 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:52,553 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:45:52,553 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:52,556 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:45:55,187 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:45:55,187 INFO sqlalchemy.engine.Engine [generated in 0.00063s] (UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$KMoPGavorr1Oanpn84aWCOs805CLz5lrBmFfyj2hvecV6RoD61CL.', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:45:55,218 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:45:55,219 INFO sqlalchemy.engine.Engine [generated in 0.00050s] (UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8'),)
+2026-02-13 17:45:55,225 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:45:55,225 INFO sqlalchemy.engine.Engine [generated in 0.00031s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00063s] (UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$KMoPGavorr1Oanpn84aWCOs805CLz5lrBmFfyj2hvecV6RoD61CL.', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00050s] (UUID('d3b62835-445d-46c9-90ec-49d2e2471fb8'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00031s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:45:57,949 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:45:57,950 INFO sqlalchemy.engine.Engine [cached since 2.725s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.725s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:45:58,372 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+___________________________ test_get_routine_by_id ____________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Specific Routine', days_of_week={6, 7})
+user_id = UUID('d3d5771d-397e-413c-b188-bb3a750ecde5')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F6614A6810>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4YmY4LTIxNWNjMjVkYzQ0OCIsImV4cCI6MTc3MDk5ODQ2MywiaXNfcmVmcmVzaCI6ZmFsc2V9.lnblWiWDAmYYnTyZ2yQobAA8v1b1jl30uJk9yQ_1N7k'}
+
+    @pytest.mark.asyncio
+    async def test_get_routine_by_id(client: AsyncClient, auth_headers):
+        """
+        Test retrieving a specific routine by ID.
+        """
+        # Create a routine
+>       create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Specific Routine", "days_of_week": [6, 7]}
+        )
+
+tests\test_routines.py:48: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Specific Routine', days_of_week={6, 7})
+user_id = UUID('d3d5771d-397e-413c-b188-bb3a750ecde5')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:45:58,558 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:45:58,558 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:58,560 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:45:58,560 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:58,562 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:45:58,562 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:45:58,564 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:01,190 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:01,190 INFO sqlalchemy.engine.Engine [generated in 0.00104s] (UUID('d3d5771d-397e-413c-b188-bb3a750ecde5'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$xKr5ammSYaHfpPHFntcG/eFBH7y2r11GHkWomQSma2M1c6jxkpMdS', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:01,227 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:01,228 INFO sqlalchemy.engine.Engine [generated in 0.00047s] (UUID('d3d5771d-397e-413c-b188-bb3a750ecde5'),)
+2026-02-13 17:46:01,238 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:01,238 INFO sqlalchemy.engine.Engine [generated in 0.00034s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00104s] (UUID('d3d5771d-397e-413c-b188-bb3a750ecde5'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$xKr5ammSYaHfpPHFntcG/eFBH7y2r11GHkWomQSma2M1c6jxkpMdS', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00047s] (UUID('d3d5771d-397e-413c-b188-bb3a750ecde5'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00034s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:03,861 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:03,862 INFO sqlalchemy.engine.Engine [cached since 2.624s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.624s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:04,344 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_update_routine _____________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Old Name', days_of_week={1})
+user_id = UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F6614C1280>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...5ZDE4LWJhZWUzNDJhODI0ZCIsImV4cCI6MTc3MDk5ODQ3MCwiaXNfcmVmcmVzaCI6ZmFsc2V9.YnqDDPPvgLoMLnWchwhhkQ6hpgZP5rBMZnSHI2xBmNc'}
+
+    @pytest.mark.asyncio
+    async def test_update_routine(client: AsyncClient, auth_headers):
+        """
+        Test updating a routine.
+        """
+        # Create
+>       create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Old Name", "days_of_week": [1]}
+        )
+
+tests\test_routines.py:68: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Old Name', days_of_week={1})
+user_id = UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:04,519 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:04,519 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:04,523 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:04,523 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:04,526 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:04,526 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:04,528 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:07,203 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:07,204 INFO sqlalchemy.engine.Engine [generated in 0.00043s] (UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$HuSwH8MetzHNH/1phZW6cOHoF02bLzDBkzP6/Jz33pjlHvy/qlNBq', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:07,248 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:07,248 INFO sqlalchemy.engine.Engine [generated in 0.00051s] (UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884'),)
+2026-02-13 17:46:07,258 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:07,259 INFO sqlalchemy.engine.Engine [generated in 0.00045s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00043s] (UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$HuSwH8MetzHNH/1phZW6cOHoF02bLzDBkzP6/Jz33pjlHvy/qlNBq', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00051s] (UUID('43f20952-c8bd-4e99-97ae-e396b5b5f884'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00045s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:10,074 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:10,074 INFO sqlalchemy.engine.Engine [cached since 2.821s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.821s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:10,495 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_delete_routine _____________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='To Delete', days_of_week={1})
+user_id = UUID('53a7342d-c7a0-4c56-9a83-90f27489370c')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F661738CE0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4OGM5LTQwOTBhZDg1ZjZjZSIsImV4cCI6MTc3MDk5ODQ3NiwiaXNfcmVmcmVzaCI6ZmFsc2V9.qTcVt4Gzv4UrTp8llElt3FGU_7VrLRk-mD638i2ao-M'}
+
+    @pytest.mark.asyncio
+    async def test_delete_routine(client: AsyncClient, auth_headers):
+        """
+        Test deleting a routine.
+        """
+        # Create
+>       create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "To Delete", "days_of_week": [1]}
+        )
+
+tests\test_routines.py:92: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='To Delete', days_of_week={1})
+user_id = UUID('53a7342d-c7a0-4c56-9a83-90f27489370c')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:10,734 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:10,735 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:10,739 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:10,739 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:10,743 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:10,743 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:10,745 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:13,689 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:13,689 INFO sqlalchemy.engine.Engine [generated in 0.00041s] (UUID('53a7342d-c7a0-4c56-9a83-90f27489370c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$TOXYrJKK83Jhad/Xb7fy5OY1MUEZgAObFQKiTYBF15oFu8C/8BcNu', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:13,737 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:13,738 INFO sqlalchemy.engine.Engine [generated in 0.00080s] (UUID('53a7342d-c7a0-4c56-9a83-90f27489370c'),)
+2026-02-13 17:46:13,754 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:13,754 INFO sqlalchemy.engine.Engine [generated in 0.00039s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00041s] (UUID('53a7342d-c7a0-4c56-9a83-90f27489370c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$TOXYrJKK83Jhad/Xb7fy5OY1MUEZgAObFQKiTYBF15oFu8C/8BcNu', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00080s] (UUID('53a7342d-c7a0-4c56-9a83-90f27489370c'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00039s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:16,517 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:16,517 INFO sqlalchemy.engine.Engine [cached since 2.764s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.764s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:16,918 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+________________________ test_create_task_for_routine _________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Task Routine', days_of_week={1, 2, 3})
+user_id = UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F66172F890>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...hMWNlLWI1Y2U2MmYyNmM5OCIsImV4cCI6MTc3MDk5ODQ4MiwiaXNfcmVmcmVzaCI6ZmFsc2V9.ldTKZgiN0dwMho7sZEuEDFrbbyZkVd_TDocAI4Nb0XA'}
+
+    @pytest.mark.asyncio
+    async def test_create_task_for_routine(client: AsyncClient, auth_headers):
+        """
+        Test creating a task associated with a routine.
+        """
+        # Create routine first
+>       routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Task Routine", "days_of_week": [1, 2, 3]}
+        )
+
+tests\test_tasks.py:11: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Task Routine', days_of_week={1, 2, 3})
+user_id = UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:17,179 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:17,179 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:17,182 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:17,182 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:17,186 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:17,186 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:17,188 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:19,832 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:19,833 INFO sqlalchemy.engine.Engine [generated in 0.00070s] (UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$7MEZzCvGhK6eFWESBqXLTeEf65IR/8cZeeDb5dS6eW6xKH6HDCzaK', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:19,863 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:19,863 INFO sqlalchemy.engine.Engine [generated in 0.00041s] (UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f'),)
+2026-02-13 17:46:19,869 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:19,869 INFO sqlalchemy.engine.Engine [generated in 0.00038s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00070s] (UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$7MEZzCvGhK6eFWESBqXLTeEf65IR/8cZeeDb5dS6eW6xKH6HDCzaK', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00041s] (UUID('c339ee7e-b4aa-40e6-95ef-956b7715100f'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00038s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:22,825 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:22,826 INFO sqlalchemy.engine.Engine [cached since 2.957s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.957s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:23,254 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+____________________________ test_get_daily_tasks _____________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Daily Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('d2233f0a-1a30-4a0b-a095-606931354ffd')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F6617EA270>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4NGM2LTc4Mzk5YTkxZTkxNCIsImV4cCI6MTc3MDk5ODQ4OCwiaXNfcmVmcmVzaCI6ZmFsc2V9.eCkpopYeGLd5vCtrgE1kTF20NxuDy9BCeGT-AatDMNU'}
+
+    @pytest.mark.asyncio
+    async def test_get_daily_tasks(client: AsyncClient, auth_headers):
+        """
+        Test retrieving daily tasks.
+        """
+        # Create routine and task
+>       routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Daily Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]} # Every day to ensure it shows up
+        )
+
+tests\test_tasks.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Daily Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('d2233f0a-1a30-4a0b-a095-606931354ffd')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:23,406 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:23,406 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:23,406 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:23,406 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:23,410 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:23,412 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:23,413 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:26,220 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:26,220 INFO sqlalchemy.engine.Engine [generated in 0.00055s] (UUID('d2233f0a-1a30-4a0b-a095-606931354ffd'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bPKGv5mqWBIlrSPKoLPMjer.xLvyZmogOBTag4DxXvlbO8OiPjBia', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:26,265 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:26,265 INFO sqlalchemy.engine.Engine [generated in 0.00064s] (UUID('d2233f0a-1a30-4a0b-a095-606931354ffd'),)
+2026-02-13 17:46:26,272 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:26,272 INFO sqlalchemy.engine.Engine [generated in 0.00043s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00055s] (UUID('d2233f0a-1a30-4a0b-a095-606931354ffd'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bPKGv5mqWBIlrSPKoLPMjer.xLvyZmogOBTag4DxXvlbO8OiPjBia', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00064s] (UUID('d2233f0a-1a30-4a0b-a095-606931354ffd'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00043s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:28,920 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:28,922 INFO sqlalchemy.engine.Engine [cached since 2.649s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.649s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:29,321 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_complete_task ______________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Completion Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('8f31538f-f344-4e75-8724-97a77ed0518c')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F6617EABD0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...iODUwLWM0YzhlYmFiMjFiNCIsImV4cCI6MTc3MDk5ODQ5NCwiaXNfcmVmcmVzaCI6ZmFsc2V9.tw_GBXlW1f4OqKJKK0SnVtm_eHu9mDxzvRFf6Yp96Eg'}
+
+    @pytest.mark.asyncio
+    async def test_complete_task(client: AsyncClient, auth_headers):
+        """
+        Test completing a task.
+        """
+         # Create routine and task
+>       routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Completion Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]}
+        )
+
+tests\test_tasks.py:69: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Completion Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('8f31538f-f344-4e75-8724-97a77ed0518c')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:29,506 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:29,506 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:29,506 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:29,506 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:29,511 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:29,511 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:29,513 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:32,354 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:32,355 INFO sqlalchemy.engine.Engine [generated in 0.00074s] (UUID('8f31538f-f344-4e75-8724-97a77ed0518c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$4YJlVcauTZQgp119FqcIIewE/3yCJ5zgEJ27bCV9HPw9gf4gIoeyC', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:32,400 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:32,400 INFO sqlalchemy.engine.Engine [generated in 0.00062s] (UUID('8f31538f-f344-4e75-8724-97a77ed0518c'),)
+2026-02-13 17:46:32,411 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:32,411 INFO sqlalchemy.engine.Engine [generated in 0.00061s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00074s] (UUID('8f31538f-f344-4e75-8724-97a77ed0518c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$4YJlVcauTZQgp119FqcIIewE/3yCJ5zgEJ27bCV9HPw9gf4gIoeyC', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00062s] (UUID('8f31538f-f344-4e75-8724-97a77ed0518c'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00061s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:34,953 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:34,953 INFO sqlalchemy.engine.Engine [cached since 2.543s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.543s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:35,407 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+___________________________ test_undo_complete_task ___________________________
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Undo Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+>           self.session.add(new_routine)
+            ^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'add'
+
+src\routines\service.py:17: AttributeError
+
+During handling of the above exception, another exception occurred:
+
+client = <httpx.AsyncClient object at 0x000001F661425730>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...hNjY1LWZjMmY4NjkzYzI1MCIsImV4cCI6MTc3MDk5ODUwMCwiaXNfcmVmcmVzaCI6ZmFsc2V9.TH0no57eOZ8b4FXEaQUhLySgoMiWTWcXoyxTfmVlQys'}
+
+    @pytest.mark.asyncio
+    async def test_undo_complete_task(client: AsyncClient, auth_headers):
+        """
+        Test undoing a task completion.
+        """
+         # Create routine and task
+>       routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Undo Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]}
+        )
+
+tests\test_tasks.py:108: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+src\routines\routes.py:28: in create_routine
+    return await service.create_routine(routine, user_id=current_user.id)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <src.routines.service.RoutineService object at 0x000001F66119E000>
+routine = RoutineCreate(name='Undo Routine', days_of_week={1, 2, 3, 4, 5, 6, 7})
+user_id = UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1')
+
+    async def create_routine(self, routine: RoutineCreate, user_id: uuid.UUID):
+        new_routine_data = routine.model_dump()
+        new_routine = Routine(**new_routine_data, user_id=user_id)
+    
+        try:
+            self.session.add(new_routine)
+            await self.session.commit()
+            await self.session.refresh(new_routine)
+            return new_routine
+        except Exception as e:
+>           await self.session.rollback()
+                  ^^^^^^^^^^^^^^^^^^^^^
+E           AttributeError: 'Depends' object has no attribute 'rollback'
+
+src\routines\service.py:22: AttributeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:46:35,563 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:46:35,563 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:35,566 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:46:35,566 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:35,569 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:46:35,569 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:46:35,570 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:46:38,313 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:46:38,314 INFO sqlalchemy.engine.Engine [generated in 0.00073s] (UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$8ABw8Og6brcO.2d7abZ0NuBBiWq60HztFEP6kiWjAa1CmD4ijXlF.', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:46:38,349 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:46:38,349 INFO sqlalchemy.engine.Engine [generated in 0.00038s] (UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1'),)
+2026-02-13 17:46:38,357 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:38,357 INFO sqlalchemy.engine.Engine [generated in 0.00031s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00073s] (UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$8ABw8Og6brcO.2d7abZ0NuBBiWq60HztFEP6kiWjAa1CmD4ijXlF.', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00038s] (UUID('bbbfcb82-4bc3-4ce8-95ae-5c7f65cc99b1'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00031s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:46:40,917 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:46:40,919 INFO sqlalchemy.engine.Engine [cached since 2.561s ago] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [cached since 2.561s ago] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:46:41,264 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+=========================== short test summary info ===========================
+FAILED tests/test_routines.py::test_create_routine - AttributeError: 'Depends...
+FAILED tests/test_routines.py::test_get_routines - AttributeError: 'Depends' ...
+FAILED tests/test_routines.py::test_get_routine_by_id - AttributeError: 'Depe...
+FAILED tests/test_routines.py::test_update_routine - AttributeError: 'Depends...
+FAILED tests/test_routines.py::test_delete_routine - AttributeError: 'Depends...
+FAILED tests/test_tasks.py::test_create_task_for_routine - AttributeError: 'D...
+FAILED tests/test_tasks.py::test_get_daily_tasks - AttributeError: 'Depends' ...
+FAILED tests/test_tasks.py::test_complete_task - AttributeError: 'Depends' ob...
+FAILED tests/test_tasks.py::test_undo_complete_task - AttributeError: 'Depend...
+=================== 9 failed, 5 passed in 77.50s (0:01:17) ====================

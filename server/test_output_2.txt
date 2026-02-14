@@ -1,0 +1,1580 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\hp\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: E:\MY-PROJECTS\blurz routine mine version\server
+configfile: pytest.ini
+plugins: anyio-3.7.1, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/test_auth.py::test_signup FAILED                                   [  7%]
+tests/test_auth.py::test_signup_existing_email PASSED                    [ 14%]
+tests/test_auth.py::test_login_success FAILED                            [ 21%]
+tests/test_auth.py::test_login_invalid_credentials PASSED                [ 28%]
+tests/test_auth.py::test_get_me ERROR                                    [ 35%]
+tests/test_routines.py::test_create_routine ERROR                        [ 42%]
+tests/test_routines.py::test_get_routines ERROR                          [ 50%]
+tests/test_routines.py::test_get_routine_by_id ERROR                     [ 57%]
+tests/test_routines.py::test_update_routine ERROR                        [ 64%]
+tests/test_routines.py::test_delete_routine ERROR                        [ 71%]
+tests/test_tasks.py::test_create_task_for_routine ERROR                  [ 78%]
+tests/test_tasks.py::test_get_daily_tasks ERROR                          [ 85%]
+tests/test_tasks.py::test_complete_task ERROR                            [ 92%]
+tests/test_tasks.py::test_undo_complete_task ERROR                       [100%]
+
+=================================== ERRORS ====================================
+________________________ ERROR at setup of test_get_me ________________________
+
+self = <Coroutine test_get_me>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FCCD2A80>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:20,328 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:20,328 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:20,331 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:20,331 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:20,333 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:20,333 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:20,335 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:22,808 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:22,808 INFO sqlalchemy.engine.Engine [generated in 0.00046s] (UUID('f797997b-6272-4ed1-8df3-3f4654f5addf'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$s0N9UxTCSJrWB5P/9bvxG.Dv8.Ava.YEGb3dMySO85dKz9Lixd6Oa', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:22,831 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:22,831 INFO sqlalchemy.engine.Engine [generated in 0.00054s] (UUID('f797997b-6272-4ed1-8df3-3f4654f5addf'),)
+2026-02-13 17:36:22,837 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:22,838 INFO sqlalchemy.engine.Engine [generated in 0.00055s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00046s] (UUID('f797997b-6272-4ed1-8df3-3f4654f5addf'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$s0N9UxTCSJrWB5P/9bvxG.Dv8.Ava.YEGb3dMySO85dKz9Lixd6Oa', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00054s] (UUID('f797997b-6272-4ed1-8df3-3f4654f5addf'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00055s] ('test@example.com',)
+____________________ ERROR at setup of test_create_routine ____________________
+
+self = <Coroutine test_create_routine>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FCEE8170>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:25,732 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:25,733 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:25,735 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:25,735 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:25,735 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:25,735 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:25,740 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:28,136 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:28,136 INFO sqlalchemy.engine.Engine [generated in 0.00036s] (UUID('10adc0cf-7146-4c96-8a27-95de0c12135c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$LeUfQT3x399Jgvih1zibIereHxPQRgp5GREB36Y2SYbGokZrPRoPe', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:28,163 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:28,163 INFO sqlalchemy.engine.Engine [generated in 0.00042s] (UUID('10adc0cf-7146-4c96-8a27-95de0c12135c'),)
+2026-02-13 17:36:28,169 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:28,170 INFO sqlalchemy.engine.Engine [generated in 0.00032s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00036s] (UUID('10adc0cf-7146-4c96-8a27-95de0c12135c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$LeUfQT3x399Jgvih1zibIereHxPQRgp5GREB36Y2SYbGokZrPRoPe', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00042s] (UUID('10adc0cf-7146-4c96-8a27-95de0c12135c'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00032s] ('test@example.com',)
+_____________________ ERROR at setup of test_get_routines _____________________
+
+self = <Coroutine test_get_routines>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD1DE420>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:31,028 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:31,030 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:31,032 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:31,032 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:31,033 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:31,033 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:31,035 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:33,578 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:33,578 INFO sqlalchemy.engine.Engine [generated in 0.00028s] (UUID('b7d685ce-c9aa-4605-846a-ae4f4ca48d6b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$MtzjI/Qc5fwQQIUhNh2jie90gxX4JaILleM0j.0nrAbcWJhy/mr4u', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:33,602 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:33,602 INFO sqlalchemy.engine.Engine [generated in 0.00026s] (UUID('b7d685ce-c9aa-4605-846a-ae4f4ca48d6b'),)
+2026-02-13 17:36:33,606 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:33,606 INFO sqlalchemy.engine.Engine [generated in 0.00025s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00028s] (UUID('b7d685ce-c9aa-4605-846a-ae4f4ca48d6b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$MtzjI/Qc5fwQQIUhNh2jie90gxX4JaILleM0j.0nrAbcWJhy/mr4u', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00026s] (UUID('b7d685ce-c9aa-4605-846a-ae4f4ca48d6b'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00025s] ('test@example.com',)
+__________________ ERROR at setup of test_get_routine_by_id ___________________
+
+self = <Coroutine test_get_routine_by_id>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD102C90>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:36,788 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:36,788 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:36,790 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:36,790 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:36,793 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:36,793 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:36,794 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:39,472 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:39,472 INFO sqlalchemy.engine.Engine [generated in 0.00033s] (UUID('ea07e625-77ac-4cc2-ba3a-18f4b1cf7bf8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$cFvlHbvLDRYHxVDvsNFboeml1ZomZzghr8.tGGZIfkEvg9jUPpYqa', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:39,499 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:39,500 INFO sqlalchemy.engine.Engine [generated in 0.00042s] (UUID('ea07e625-77ac-4cc2-ba3a-18f4b1cf7bf8'),)
+2026-02-13 17:36:39,507 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:39,507 INFO sqlalchemy.engine.Engine [generated in 0.00038s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00033s] (UUID('ea07e625-77ac-4cc2-ba3a-18f4b1cf7bf8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$cFvlHbvLDRYHxVDvsNFboeml1ZomZzghr8.tGGZIfkEvg9jUPpYqa', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00042s] (UUID('ea07e625-77ac-4cc2-ba3a-18f4b1cf7bf8'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00038s] ('test@example.com',)
+____________________ ERROR at setup of test_update_routine ____________________
+
+self = <Coroutine test_update_routine>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD1D5430>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:42,742 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:42,744 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:42,746 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:42,746 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:42,750 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:42,750 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:42,752 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:45,319 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:45,319 INFO sqlalchemy.engine.Engine [generated in 0.00052s] (UUID('a1418a22-500b-460a-b8e0-1a3d44759f98'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Td/Z0S0YSZzrnzJ08NxqBeHFCQX5kXLnGVPZp0OmZTaxz6ZWfjEL6', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:45,350 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:45,352 INFO sqlalchemy.engine.Engine [generated in 0.00038s] (UUID('a1418a22-500b-460a-b8e0-1a3d44759f98'),)
+2026-02-13 17:36:45,358 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:45,358 INFO sqlalchemy.engine.Engine [generated in 0.00045s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00052s] (UUID('a1418a22-500b-460a-b8e0-1a3d44759f98'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Td/Z0S0YSZzrnzJ08NxqBeHFCQX5kXLnGVPZp0OmZTaxz6ZWfjEL6', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00038s] (UUID('a1418a22-500b-460a-b8e0-1a3d44759f98'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00045s] ('test@example.com',)
+____________________ ERROR at setup of test_delete_routine ____________________
+
+self = <Coroutine test_delete_routine>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD1DD7F0>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:48,634 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:48,634 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:48,636 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:48,636 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:48,638 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:48,638 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:48,639 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:51,107 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:51,109 INFO sqlalchemy.engine.Engine [generated in 0.00031s] (UUID('ffa41a05-ea9d-4993-afcd-7e49c2393a76'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Bd0rGgbu02BTwkmmqZlMu.bnpZnrR14gtSHTZX2FK3oEouVRX2VE2', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:51,132 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:51,132 INFO sqlalchemy.engine.Engine [generated in 0.00061s] (UUID('ffa41a05-ea9d-4993-afcd-7e49c2393a76'),)
+2026-02-13 17:36:51,138 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:51,138 INFO sqlalchemy.engine.Engine [generated in 0.00031s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00031s] (UUID('ffa41a05-ea9d-4993-afcd-7e49c2393a76'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Bd0rGgbu02BTwkmmqZlMu.bnpZnrR14gtSHTZX2FK3oEouVRX2VE2', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00061s] (UUID('ffa41a05-ea9d-4993-afcd-7e49c2393a76'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00031s] ('test@example.com',)
+_______________ ERROR at setup of test_create_task_for_routine ________________
+
+self = <Coroutine test_create_task_for_routine>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FCE5FCE0>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:54,066 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:54,067 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:54,068 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:54,068 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:54,070 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:54,071 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:54,073 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:56,668 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:56,668 INFO sqlalchemy.engine.Engine [generated in 0.00057s] (UUID('f7107b56-9ddd-4019-9a95-8ea2dceb1eec'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bYP6XrE5Q0sHQaKAQd8C/uT/fOd1HIuP4M5esg7Bg75697DISWdai', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:56,697 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:56,697 INFO sqlalchemy.engine.Engine [generated in 0.00036s] (UUID('f7107b56-9ddd-4019-9a95-8ea2dceb1eec'),)
+2026-02-13 17:36:56,703 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:56,703 INFO sqlalchemy.engine.Engine [generated in 0.00025s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00057s] (UUID('f7107b56-9ddd-4019-9a95-8ea2dceb1eec'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bYP6XrE5Q0sHQaKAQd8C/uT/fOd1HIuP4M5esg7Bg75697DISWdai', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00036s] (UUID('f7107b56-9ddd-4019-9a95-8ea2dceb1eec'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00025s] ('test@example.com',)
+___________________ ERROR at setup of test_get_daily_tasks ____________________
+
+self = <Coroutine test_get_daily_tasks>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD1D4500>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:59,617 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:59,617 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:59,619 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:59,619 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:59,622 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:59,623 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:59,624 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:37:02,011 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:37:02,011 INFO sqlalchemy.engine.Engine [generated in 0.00062s] (UUID('3d62bf01-6216-4c52-917e-ee82972648ae'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bxEFki6TnVVWYGdOAoEgGeb9eFcfgRaHwGvGBHLJ5K3nP4oukeRnq', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:37:02,033 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:37:02,033 INFO sqlalchemy.engine.Engine [generated in 0.00024s] (UUID('3d62bf01-6216-4c52-917e-ee82972648ae'),)
+2026-02-13 17:37:02,038 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:37:02,038 INFO sqlalchemy.engine.Engine [generated in 0.00021s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00062s] (UUID('3d62bf01-6216-4c52-917e-ee82972648ae'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$bxEFki6TnVVWYGdOAoEgGeb9eFcfgRaHwGvGBHLJ5K3nP4oukeRnq', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00024s] (UUID('3d62bf01-6216-4c52-917e-ee82972648ae'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00021s] ('test@example.com',)
+____________________ ERROR at setup of test_complete_task _____________________
+
+self = <Coroutine test_complete_task>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD1808F0>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:37:05,129 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:37:05,129 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:05,132 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:37:05,132 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:05,134 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:37:05,134 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:05,136 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:37:07,538 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:37:07,539 INFO sqlalchemy.engine.Engine [generated in 0.00030s] (UUID('0624c023-d79f-485c-81ad-f95cf8b12d74'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$JsvIJoYNJaG82MJ76/KR3.3kziZlP6Lc7SNRPTxVzvChgNQ7zHPRe', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:37:07,561 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:37:07,561 INFO sqlalchemy.engine.Engine [generated in 0.00030s] (UUID('0624c023-d79f-485c-81ad-f95cf8b12d74'),)
+2026-02-13 17:37:07,566 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:37:07,566 INFO sqlalchemy.engine.Engine [generated in 0.00021s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00030s] (UUID('0624c023-d79f-485c-81ad-f95cf8b12d74'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$JsvIJoYNJaG82MJ76/KR3.3kziZlP6Lc7SNRPTxVzvChgNQ7zHPRe', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00030s] (UUID('0624c023-d79f-485c-81ad-f95cf8b12d74'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00021s] ('test@example.com',)
+__________________ ERROR at setup of test_undo_complete_task __________________
+
+self = <Coroutine test_undo_complete_task>
+
+    def setup(self) -> None:
+        runner_fixture_id = f"_{self._loop_scope}_scoped_runner"
+        if runner_fixture_id not in self.fixturenames:
+            self.fixturenames.append(runner_fixture_id)
+>       return super().setup()
+               ^^^^^^^^^^^^^^^
+
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:458: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:743: in pytest_fixture_setup
+    hook_result = yield
+                  ^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:361: in _async_fixture_wrapper
+    result = runner.run(setup(), context=context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Program Files\WindowsApps\PythonSoftwareFoundation.Python.3.12_3.12.2800.0_x64__qbz5n2kfra8p0\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\pytest_asyncio\plugin.py:357: in setup
+    res = await fixture_function(*args, **kwargs)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests\conftest.py:84: in auth_headers
+    response = await client.post(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FD5F5340>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:37:10,396 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:37:10,397 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:10,398 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:37:10,398 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:10,400 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:37:10,400 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:37:10,400 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:37:12,785 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:37:12,785 INFO sqlalchemy.engine.Engine [generated in 0.00045s] (UUID('392bc573-0eb4-4c19-a2de-8f0bf48c9f91'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$IlXtD/CbSjuSNpjvdnj1wux6HKKgIeIcok3PWvaR5NxNe.9s.x4Dm', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:37:12,817 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:37:12,817 INFO sqlalchemy.engine.Engine [generated in 0.00040s] (UUID('392bc573-0eb4-4c19-a2de-8f0bf48c9f91'),)
+2026-02-13 17:37:12,825 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:37:12,825 INFO sqlalchemy.engine.Engine [generated in 0.00041s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00045s] (UUID('392bc573-0eb4-4c19-a2de-8f0bf48c9f91'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$IlXtD/CbSjuSNpjvdnj1wux6HKKgIeIcok3PWvaR5NxNe.9s.x4Dm', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00040s] (UUID('392bc573-0eb4-4c19-a2de-8f0bf48c9f91'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00041s] ('test@example.com',)
+================================== FAILURES ===================================
+_________________________________ test_signup _________________________________
+
+client = <httpx.AsyncClient object at 0x000002D7FCCD3CE0>
+db_session = <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x000002D7FCBF7B60>
+
+    @pytest.mark.asyncio
+    async def test_signup(client: AsyncClient, db_session):
+        """
+        Test user registration.
+        """
+        response = await client.post(
+            "/api/1/auth/signup",
+            json={
+                "username": "newuser",
+                "email": "new@example.com",
+                "first_name": "New",
+                "last_name": "User",
+                "password": "newpassword123"
+            }
+        )
+        # 201 Created is expected
+        # Note: Depending on implementation, it might send an email or require verification.
+>       assert response.status_code == 201
+E       assert 500 == 201
+E        +  where 500 = <Response [500 Internal Server Error]>.status_code
+
+tests\test_auth.py:21: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:04,392 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:04,392 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:04,396 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:04,397 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:04,401 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:04,402 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:04,404 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:36:04,462 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:04,462 INFO sqlalchemy.engine.Engine [generated in 0.00098s] ('new@example.com',)
+()
+2026-02-13 17:36:07,008 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:07,015 INFO sqlalchemy.engine.Engine [generated in 0.00665s] (UUID('e2ec91ab-1903-4cae-939f-59c55080df59'), 'newuser', 'New', 'User', 'new@example.com', '$2b$15$PTmV5vyADKw1X/lzrKxup./b0bMmCLIl.wmyy5BnVlP9fSyHfaaDS', False, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:07,018 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:07,018 INFO sqlalchemy.engine.Engine [generated in 0.00023s] (UUID('e2ec91ab-1903-4cae-939f-59c55080df59'),)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00098s] ('new@example.com',)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00665s] (UUID('e2ec91ab-1903-4cae-939f-59c55080df59'), 'newuser', 'New', 'User', 'new@example.com', '$2b$15$PTmV5vyADKw1X/lzrKxup./b0bMmCLIl.wmyy5BnVlP9fSyHfaaDS', False, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00023s] (UUID('e2ec91ab-1903-4cae-939f-59c55080df59'),)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:36:07,342 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_login_success ______________________________
+
+client = <httpx.AsyncClient object at 0x000002D7FCE5CF20>
+test_user = User(username='testuser', id=UUID('7df0cbd9-efc2-4e96-ac25-1c6b90ea966b'), password_hash='$2b$15$B/D8yf8kuXmsA3wRhMMoH...l='test@example.com', is_verified=True, dark_mode=False, updated_at=datetime.datetime(2026, 2, 13, 17, 36, 12, 552385))
+
+    @pytest.mark.asyncio
+    async def test_login_success(client: AsyncClient, test_user):
+        """
+        Test successful login.
+        """
+>       response = await client.post(
+            "/api/1/auth/login",
+            json={
+                "email": test_user.email,
+                "password": "password123"
+            }
+        )
+
+tests\test_auth.py:50: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1859: in post
+    return await self.request(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1540: in request
+    return await self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1629: in send
+    response = await self._send_handling_auth(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1657: in _send_handling_auth
+    response = await self._send_handling_redirects(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1694: in _send_handling_redirects
+    response = await self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_client.py:1730: in _send_single_request
+    response = await transport.handle_async_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\httpx\_transports\asgi.py:170: in handle_async_request
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\applications.py:1106: in __call__
+    await super().__call__(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\applications.py:122: in __call__
+    await self.middleware_stack(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:184: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\errors.py:162: in __call__
+    await self.app(scope, receive, _send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:79: in __call__
+    raise exc
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\middleware\exceptions.py:68: in __call__
+    await self.app(scope, receive, sender)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:20: in __call__
+    raise e
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\middleware\asyncexitstack.py:17: in __call__
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:718: in __call__
+    await route.handle(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:276: in handle
+    await self.app(scope, receive, send)
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\starlette\routing.py:66: in app
+    response = await func(request)
+               ^^^^^^^^^^^^^^^^^^^
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:274: in app
+    raw_response = await run_endpoint_function(
+C:\Users\hp\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\LocalCache\local-packages\Python312\site-packages\fastapi\routing.py:191: in run_endpoint_function
+    return await dependant.call(**values)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+user = UserLogin(email='test@example.com', password='password123')
+service = <src.auth.services.UserService object at 0x000002D7FCD41FA0>
+
+    @auth_router.post("/login",response_model=User)
+    async def login(user:UserLogin, service: UserService = Depends(get_user_service)):
+        user_obj:UserDB= await service.get_user_by_email(user.email)
+        if not user_obj:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND,detail="User not found")
+        if not user_obj.is_verified:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST,detail="User not verified")
+        if not verify_password(user.password,user_obj.password_hash):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED,detail="Invalid password")
+    
+        user_data ={"email":user_obj.email,"username":user_obj.username,"id":str(user_obj.id)
+                      }
+        acces_token = encode_token(user_data=user_data,expires_in=settings.jwt_access_expires_in)
+>       RefreshToken=encode_token(user_data=user_data,expires_in = settings.jwt_refresh_expires_in,refresh=True)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: encode_token() got an unexpected keyword argument 'refresh'
+
+src\auth\routes.py:73: TypeError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:36:10,040 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:36:10,040 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:10,042 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:36:10,042 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:10,044 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:36:10,044 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:36:10,044 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:36:12,550 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:36:12,550 INFO sqlalchemy.engine.Engine [generated in 0.00058s] (UUID('7df0cbd9-efc2-4e96-ac25-1c6b90ea966b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$B/D8yf8kuXmsA3wRhMMoHukA4zxtaztUNc3xLG336oQyZkwxVRzgO', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:36:12,574 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:36:12,575 INFO sqlalchemy.engine.Engine [generated in 0.00045s] (UUID('7df0cbd9-efc2-4e96-ac25-1c6b90ea966b'),)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00058s] (UUID('7df0cbd9-efc2-4e96-ac25-1c6b90ea966b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$B/D8yf8kuXmsA3wRhMMoHukA4zxtaztUNc3xLG336oQyZkwxVRzgO', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00045s] (UUID('7df0cbd9-efc2-4e96-ac25-1c6b90ea966b'),)
+---------------------------- Captured stdout call -----------------------------
+2026-02-13 17:36:12,580 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:36:12,582 INFO sqlalchemy.engine.Engine [generated in 0.00063s] ('test@example.com',)
+------------------------------ Captured log call ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00063s] ('test@example.com',)
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:36:15,230 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+=========================== short test summary info ===========================
+FAILED tests/test_auth.py::test_signup - assert 500 == 201
+FAILED tests/test_auth.py::test_login_success - TypeError: encode_token() got...
+ERROR tests/test_auth.py::test_get_me - TypeError: encode_token() got an unex...
+ERROR tests/test_routines.py::test_create_routine - TypeError: encode_token()...
+ERROR tests/test_routines.py::test_get_routines - TypeError: encode_token() g...
+ERROR tests/test_routines.py::test_get_routine_by_id - TypeError: encode_toke...
+ERROR tests/test_routines.py::test_update_routine - TypeError: encode_token()...
+ERROR tests/test_routines.py::test_delete_routine - TypeError: encode_token()...
+ERROR tests/test_tasks.py::test_create_task_for_routine - TypeError: encode_t...
+ERROR tests/test_tasks.py::test_get_daily_tasks - TypeError: encode_token() g...
+ERROR tests/test_tasks.py::test_complete_task - TypeError: encode_token() got...
+ERROR tests/test_tasks.py::test_undo_complete_task - TypeError: encode_token(...
+============== 2 failed, 2 passed, 10 errors in 71.96s (0:01:11) ==============

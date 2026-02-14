@@ -1,0 +1,678 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.10, pytest-9.0.2, pluggy-1.6.0 -- C:\Users\hp\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.12_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: E:\MY-PROJECTS\blurz routine mine version\server
+configfile: pytest.ini
+plugins: anyio-3.7.1, asyncio-1.3.0, cov-7.0.0
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 14 items
+
+tests/test_auth.py::test_signup PASSED                                   [  7%]
+tests/test_auth.py::test_signup_existing_email PASSED                    [ 14%]
+tests/test_auth.py::test_login_success PASSED                            [ 21%]
+tests/test_auth.py::test_login_invalid_credentials PASSED                [ 28%]
+tests/test_auth.py::test_get_me FAILED                                   [ 35%]
+tests/test_routines.py::test_create_routine FAILED                       [ 42%]
+tests/test_routines.py::test_get_routines FAILED                         [ 50%]
+tests/test_routines.py::test_get_routine_by_id FAILED                    [ 57%]
+tests/test_routines.py::test_update_routine FAILED                       [ 64%]
+tests/test_routines.py::test_delete_routine FAILED                       [ 71%]
+tests/test_tasks.py::test_create_task_for_routine FAILED                 [ 78%]
+tests/test_tasks.py::test_get_daily_tasks FAILED                         [ 85%]
+tests/test_tasks.py::test_complete_task FAILED                           [ 92%]
+tests/test_tasks.py::test_undo_complete_task FAILED                      [100%]
+
+================================== FAILURES ===================================
+_________________________________ test_get_me _________________________________
+
+client = <httpx.AsyncClient object at 0x00000286F973AE40>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...hYTFiLTA0OTQwOGFkOTc4YiIsImV4cCI6MTc3MDk5ODMxNCwiaXNfcmVmcmVzaCI6ZmFsc2V9.H1MyqUDedL8ektCCxwHEU0FA8qHZtTEdgo5ky2dtZdo'}
+
+    @pytest.mark.asyncio
+    async def test_get_me(client: AsyncClient, auth_headers):
+        """
+        Test fetching current user profile.
+        """
+        response = await client.get("/api/1/auth/me", headers=auth_headers)
+>       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_auth.py:84: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:29,445 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:29,445 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:29,447 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:29,447 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:29,448 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:29,448 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:29,449 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:43:32,062 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:43:32,062 INFO sqlalchemy.engine.Engine [generated in 0.00050s] (UUID('755448c5-b0f5-42f7-b15b-edd8a6a00495'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$7KMJI96K/is0YgDwv9oNLOq1bAOf/R3yV2y1knMhtqGqVQtf5/reu', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:43:32,094 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:43:32,095 INFO sqlalchemy.engine.Engine [generated in 0.00043s] (UUID('755448c5-b0f5-42f7-b15b-edd8a6a00495'),)
+2026-02-13 17:43:32,101 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:43:32,101 INFO sqlalchemy.engine.Engine [generated in 0.00033s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00050s] (UUID('755448c5-b0f5-42f7-b15b-edd8a6a00495'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$7KMJI96K/is0YgDwv9oNLOq1bAOf/R3yV2y1knMhtqGqVQtf5/reu', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00043s] (UUID('755448c5-b0f5-42f7-b15b-edd8a6a00495'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00033s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:43:35,135 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_create_routine _____________________________
+
+client = <httpx.AsyncClient object at 0x00000286F97EBD70>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4ZDc2LTY0MWRlYzk5YjcxMiIsImV4cCI6MTc3MDk5ODMyMCwiaXNfcmVmcmVzaCI6ZmFsc2V9.djYUahvoI5hZDeNLjV9j6-q3Xx1LDSdk8w3Qr0Pz9_4'}
+
+    @pytest.mark.asyncio
+    async def test_create_routine(client: AsyncClient, auth_headers):
+        """
+        Test creating a new routine.
+        """
+        response = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={
+                "name": "Morning Routine",
+                "days_of_week": [1, 2, 3, 4, 5]
+            }
+        )
+>       assert response.status_code == 201
+E       assert 401 == 201
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_routines.py:17: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:35,396 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:35,396 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:35,396 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:35,396 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:35,400 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:35,400 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:35,402 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:43:37,977 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:43:37,977 INFO sqlalchemy.engine.Engine [generated in 0.00074s] (UUID('3efb1440-090e-4190-9fe9-25e65941a151'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$MIU.Eo..2V7Aa40GVrOlYu2Kz/fYevSpsIug/2A1MRLHyQfLAjyBC', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:43:38,010 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:43:38,010 INFO sqlalchemy.engine.Engine [generated in 0.00040s] (UUID('3efb1440-090e-4190-9fe9-25e65941a151'),)
+2026-02-13 17:43:38,017 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:43:38,017 INFO sqlalchemy.engine.Engine [generated in 0.00029s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00074s] (UUID('3efb1440-090e-4190-9fe9-25e65941a151'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$MIU.Eo..2V7Aa40GVrOlYu2Kz/fYevSpsIug/2A1MRLHyQfLAjyBC', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00040s] (UUID('3efb1440-090e-4190-9fe9-25e65941a151'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00029s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:43:40,565 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+______________________________ test_get_routines ______________________________
+
+client = <httpx.AsyncClient object at 0x00000286F98A11F0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...iMmJhLTVmNmZkZDhlN2EyOCIsImV4cCI6MTc3MDk5ODMyNSwiaXNfcmVmcmVzaCI6ZmFsc2V9.zbF0DwncZIQvF4EiHAC-SU_wyXTy6q2fO0atkpOhy9c'}
+
+    @pytest.mark.asyncio
+    async def test_get_routines(client: AsyncClient, auth_headers):
+        """
+        Test retrieving all routines for a user.
+        """
+        # Create a routine first
+        await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Test Routine", "days_of_week": [1]}
+        )
+    
+        response = await client.get("/api/1/routines/", headers=auth_headers)
+>       assert response.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = <Response [401 Unauthorized]>.status_code
+
+tests\test_routines.py:36: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:40,732 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:40,734 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:40,736 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:40,738 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:40,741 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:40,742 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:40,744 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:43:43,295 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:43:43,295 INFO sqlalchemy.engine.Engine [generated in 0.00043s] (UUID('d2c81ca9-468e-459c-837a-cb247fa1125c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$H9wcoi510GC/KGvpE1gsKe2dpXEsOXo8LNilZLnZujc7DLfdxu7RG', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:43:43,327 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:43:43,327 INFO sqlalchemy.engine.Engine [generated in 0.00028s] (UUID('d2c81ca9-468e-459c-837a-cb247fa1125c'),)
+2026-02-13 17:43:43,333 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:43:43,334 INFO sqlalchemy.engine.Engine [generated in 0.00032s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00043s] (UUID('d2c81ca9-468e-459c-837a-cb247fa1125c'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$H9wcoi510GC/KGvpE1gsKe2dpXEsOXo8LNilZLnZujc7DLfdxu7RG', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00028s] (UUID('d2c81ca9-468e-459c-837a-cb247fa1125c'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00032s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:43:45,930 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+___________________________ test_get_routine_by_id ____________________________
+
+client = <httpx.AsyncClient object at 0x00000286F98A3140>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...5MGM3LTAyOGY3ZTQ4NWU1NyIsImV4cCI6MTc3MDk5ODMzMSwiaXNfcmVmcmVzaCI6ZmFsc2V9.6256qxsIH4z4GpHmq8LoU4O1I9q4o9zQEBi3hSXG-2E'}
+
+    @pytest.mark.asyncio
+    async def test_get_routine_by_id(client: AsyncClient, auth_headers):
+        """
+        Test retrieving a specific routine by ID.
+        """
+        # Create a routine
+        create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Specific Routine", "days_of_week": [6, 7]}
+        )
+>       routine_id = create_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_routines.py:53: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:46,135 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:46,135 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:46,136 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:46,136 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:46,137 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:46,138 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:46,139 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:43:48,653 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:43:48,653 INFO sqlalchemy.engine.Engine [generated in 0.00055s] (UUID('436ab68b-eb31-4c00-a401-fe701394f44e'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$1SfCHWp/b6SNowMNcSq7I.kVnYcVhOvrm7eAsM3gE.26waQhtycJi', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:43:48,684 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:43:48,685 INFO sqlalchemy.engine.Engine [generated in 0.00032s] (UUID('436ab68b-eb31-4c00-a401-fe701394f44e'),)
+2026-02-13 17:43:48,693 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:43:48,693 INFO sqlalchemy.engine.Engine [generated in 0.00034s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00055s] (UUID('436ab68b-eb31-4c00-a401-fe701394f44e'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$1SfCHWp/b6SNowMNcSq7I.kVnYcVhOvrm7eAsM3gE.26waQhtycJi', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00032s] (UUID('436ab68b-eb31-4c00-a401-fe701394f44e'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00034s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:43:51,345 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_update_routine _____________________________
+
+client = <httpx.AsyncClient object at 0x00000286F970E0C0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...5NzQxLTlkZDdmYzFmNWFmMSIsImV4cCI6MTc3MDk5ODMzNywiaXNfcmVmcmVzaCI6ZmFsc2V9.kLIZS0wqz7teHn52znWrJZsZWDHc2PU4YqVfWn2_iYA'}
+
+    @pytest.mark.asyncio
+    async def test_update_routine(client: AsyncClient, auth_headers):
+        """
+        Test updating a routine.
+        """
+        # Create
+        create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Old Name", "days_of_week": [1]}
+        )
+>       routine_id = create_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_routines.py:73: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:51,507 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:51,508 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:51,509 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:51,509 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:51,511 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:51,511 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:51,515 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:43:54,702 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:43:54,702 INFO sqlalchemy.engine.Engine [generated in 0.00046s] (UUID('44db1c95-cf22-4315-a19d-5a6b4e3c2a86'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$9h55q/8YGW.mpq/OItO4KuoRGi0bgRe6OCeONhD9Ec3qbK72azA52', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:43:54,739 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:43:54,740 INFO sqlalchemy.engine.Engine [generated in 0.00048s] (UUID('44db1c95-cf22-4315-a19d-5a6b4e3c2a86'),)
+2026-02-13 17:43:54,751 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:43:54,751 INFO sqlalchemy.engine.Engine [generated in 0.00046s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00046s] (UUID('44db1c95-cf22-4315-a19d-5a6b4e3c2a86'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$9h55q/8YGW.mpq/OItO4KuoRGi0bgRe6OCeONhD9Ec3qbK72azA52', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00048s] (UUID('44db1c95-cf22-4315-a19d-5a6b4e3c2a86'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00046s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:43:57,698 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_delete_routine _____________________________
+
+client = <httpx.AsyncClient object at 0x00000286F9739070>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4ZWU3LTUwMzM5ZWFiYzRjZSIsImV4cCI6MTc3MDk5ODM0MywiaXNfcmVmcmVzaCI6ZmFsc2V9.OsaFbSX1d5RmJ-QTk97SSWNXILQ9YHLzOqWXjyguqTU'}
+
+    @pytest.mark.asyncio
+    async def test_delete_routine(client: AsyncClient, auth_headers):
+        """
+        Test deleting a routine.
+        """
+        # Create
+        create_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "To Delete", "days_of_week": [1]}
+        )
+>       routine_id = create_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_routines.py:97: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:43:57,897 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:43:57,897 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:57,899 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:43:57,899 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:57,903 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:43:57,903 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:43:57,904 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:44:00,616 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:44:00,616 INFO sqlalchemy.engine.Engine [generated in 0.00054s] (UUID('17e7c9c7-c20f-4a05-ab52-15a7d0b798c8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$lEe2V3ECwMu7bh4SJWkTNuwKjf21PwRmrzhBfI/lsEriSe5qRuWua', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:44:00,645 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:44:00,646 INFO sqlalchemy.engine.Engine [generated in 0.00039s] (UUID('17e7c9c7-c20f-4a05-ab52-15a7d0b798c8'),)
+2026-02-13 17:44:00,650 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:44:00,652 INFO sqlalchemy.engine.Engine [generated in 0.00051s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00054s] (UUID('17e7c9c7-c20f-4a05-ab52-15a7d0b798c8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$lEe2V3ECwMu7bh4SJWkTNuwKjf21PwRmrzhBfI/lsEriSe5qRuWua', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00039s] (UUID('17e7c9c7-c20f-4a05-ab52-15a7d0b798c8'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00051s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:44:03,286 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+________________________ test_create_task_for_routine _________________________
+
+client = <httpx.AsyncClient object at 0x00000286F98F0E90>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4ODNmLWM0OTExMjI1OWJlNiIsImV4cCI6MTc3MDk5ODM0OSwiaXNfcmVmcmVzaCI6ZmFsc2V9.X4WfjDxccONkvp-uhU4FwwNdFWRl4bJcjf2p-qLU2FE'}
+
+    @pytest.mark.asyncio
+    async def test_create_task_for_routine(client: AsyncClient, auth_headers):
+        """
+        Test creating a task associated with a routine.
+        """
+        # Create routine first
+        routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Task Routine", "days_of_week": [1, 2, 3]}
+        )
+>       routine_id = routine_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_tasks.py:16: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:44:03,468 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:44:03,468 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:03,470 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:44:03,470 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:03,475 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:44:03,476 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:03,477 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:44:06,336 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:44:06,336 INFO sqlalchemy.engine.Engine [generated in 0.00050s] (UUID('d928975a-4edf-415b-856d-478749e7a4dc'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$G/Zhqo0WJxlGfP12fBUotuLhTCXWtAJoZOMPfp4ylB123koyMspqW', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:44:06,376 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:44:06,376 INFO sqlalchemy.engine.Engine [generated in 0.00055s] (UUID('d928975a-4edf-415b-856d-478749e7a4dc'),)
+2026-02-13 17:44:06,386 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:44:06,386 INFO sqlalchemy.engine.Engine [generated in 0.00043s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00050s] (UUID('d928975a-4edf-415b-856d-478749e7a4dc'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$G/Zhqo0WJxlGfP12fBUotuLhTCXWtAJoZOMPfp4ylB123koyMspqW', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00055s] (UUID('d928975a-4edf-415b-856d-478749e7a4dc'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00043s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:44:09,094 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+____________________________ test_get_daily_tasks _____________________________
+
+client = <httpx.AsyncClient object at 0x00000286F992A2D0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4MWM2LWNlNzNhOWE2NTlhNSIsImV4cCI6MTc3MDk5ODM1NCwiaXNfcmVmcmVzaCI6ZmFsc2V9.sbRCFtUKNvlLHuE1a_HIm4kNsd5th60OCgVoRiZLBTs'}
+
+    @pytest.mark.asyncio
+    async def test_get_daily_tasks(client: AsyncClient, auth_headers):
+        """
+        Test retrieving daily tasks.
+        """
+        # Create routine and task
+        routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Daily Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]} # Every day to ensure it shows up
+        )
+>       routine_id = routine_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_tasks.py:41: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:44:09,271 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:44:09,271 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:09,272 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:44:09,274 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:09,275 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:44:09,276 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:09,277 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:44:11,940 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:44:11,940 INFO sqlalchemy.engine.Engine [generated in 0.00051s] (UUID('38c1909d-f725-40de-bd77-5790e6b36bef'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Bg0gscq9BlcPcEr2g9MJ0.4uE3LJf1a8TTBJP5oYK8/ZYyOk8PR0q', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:44:11,975 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:44:11,975 INFO sqlalchemy.engine.Engine [generated in 0.00042s] (UUID('38c1909d-f725-40de-bd77-5790e6b36bef'),)
+2026-02-13 17:44:11,985 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:44:11,985 INFO sqlalchemy.engine.Engine [generated in 0.00073s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00051s] (UUID('38c1909d-f725-40de-bd77-5790e6b36bef'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$Bg0gscq9BlcPcEr2g9MJ0.4uE3LJf1a8TTBJP5oYK8/ZYyOk8PR0q', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00042s] (UUID('38c1909d-f725-40de-bd77-5790e6b36bef'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00073s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:44:14,703 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+_____________________________ test_complete_task ______________________________
+
+client = <httpx.AsyncClient object at 0x00000286F9739AF0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...4NmNmLWZhOGU4YjZjNzQ2MyIsImV4cCI6MTc3MDk5ODM2MCwiaXNfcmVmcmVzaCI6ZmFsc2V9.SS-zzjhIsGfnMVDnwmzfppLu45pTtVh3JlU3SSp8p6M'}
+
+    @pytest.mark.asyncio
+    async def test_complete_task(client: AsyncClient, auth_headers):
+        """
+        Test completing a task.
+        """
+         # Create routine and task
+        routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Completion Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]}
+        )
+>       routine_id = routine_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_tasks.py:74: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:44:14,890 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:44:14,890 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:14,892 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:44:14,892 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:14,894 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:44:14,895 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:14,896 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:44:17,630 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:44:17,630 INFO sqlalchemy.engine.Engine [generated in 0.00115s] (UUID('c543e8f2-12bc-4257-8711-2e4e5fefdda8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$XEW0/EH16dXfLtGOVZFJEuTKN1IuL7g1tfpJaajVw4sFE0/XEfjmG', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:44:17,684 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:44:17,684 INFO sqlalchemy.engine.Engine [generated in 0.00069s] (UUID('c543e8f2-12bc-4257-8711-2e4e5fefdda8'),)
+2026-02-13 17:44:17,694 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:44:17,694 INFO sqlalchemy.engine.Engine [generated in 0.00054s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00115s] (UUID('c543e8f2-12bc-4257-8711-2e4e5fefdda8'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$XEW0/EH16dXfLtGOVZFJEuTKN1IuL7g1tfpJaajVw4sFE0/XEfjmG', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00069s] (UUID('c543e8f2-12bc-4257-8711-2e4e5fefdda8'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00054s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:44:20,282 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+___________________________ test_undo_complete_task ___________________________
+
+client = <httpx.AsyncClient object at 0x00000286F9899FD0>
+auth_headers = {'Authorization': 'Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2RhdGEiOnsiZW1haWwiOiJ0ZXN0QGV4YW1wbGUuY29tIiw...hOTUzLTE5MWM0OGE1NjYwMSIsImV4cCI6MTc3MDk5ODM2NSwiaXNfcmVmcmVzaCI6ZmFsc2V9.lrzKHwVN9NiOCnCgIdnpwNZxv30e6hYWWSMn2ybhevw'}
+
+    @pytest.mark.asyncio
+    async def test_undo_complete_task(client: AsyncClient, auth_headers):
+        """
+        Test undoing a task completion.
+        """
+         # Create routine and task
+        routine_res = await client.post(
+            "/api/1/routines/",
+            headers=auth_headers,
+            json={"name": "Undo Routine", "days_of_week": [1, 2, 3, 4, 5, 6, 7]}
+        )
+>       routine_id = routine_res.json()["id"]
+                     ^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'id'
+
+tests\test_tasks.py:113: KeyError
+---------------------------- Captured stdout setup ----------------------------
+2026-02-13 17:44:20,525 INFO sqlalchemy.engine.Engine select pg_catalog.version()
+2026-02-13 17:44:20,525 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:20,529 INFO sqlalchemy.engine.Engine select current_schema()
+2026-02-13 17:44:20,530 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:20,533 INFO sqlalchemy.engine.Engine show standard_conforming_strings
+2026-02-13 17:44:20,533 INFO sqlalchemy.engine.Engine [raw sql] ()
+2026-02-13 17:44:20,535 INFO sqlalchemy.engine.Engine BEGIN (implicit)
+2026-02-13 17:44:23,156 INFO sqlalchemy.engine.Engine INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+2026-02-13 17:44:23,156 INFO sqlalchemy.engine.Engine [generated in 0.00064s] (UUID('1761ab1e-d494-4f29-ab54-df3f647e547b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$OPj4Yu.fFbz32Bypc/181.NciSHUYzh3gTNXm80Uy.I3hVWEhfY1q', True, 'USER', False, 'GOOGLE_SANS')
+2026-02-13 17:44:23,189 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+2026-02-13 17:44:23,190 INFO sqlalchemy.engine.Engine [generated in 0.00035s] (UUID('1761ab1e-d494-4f29-ab54-df3f647e547b'),)
+2026-02-13 17:44:23,195 INFO sqlalchemy.engine.Engine SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+2026-02-13 17:44:23,195 INFO sqlalchemy.engine.Engine [generated in 0.00027s] ('test@example.com',)
+----------------------------- Captured log setup ------------------------------
+INFO     sqlalchemy.engine.Engine:base.py:1846 select pg_catalog.version()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 select current_schema()
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:1846 show standard_conforming_strings
+INFO     sqlalchemy.engine.Engine:base.py:1846 [raw sql] ()
+INFO     sqlalchemy.engine.Engine:base.py:2710 BEGIN (implicit)
+INFO     sqlalchemy.engine.Engine:base.py:1846 INSERT INTO "User" (id, username, first_name, last_name, email, password_hash, is_verified, role, dark_mode, font_family) VALUES ($1::UUID, $2::VARCHAR, $3::VARCHAR, $4::VARCHAR, $5::VARCHAR, $6::VARCHAR, $7::BOOLEAN, $8::userrole, $9::BOOLEAN, $10::fontfamily) RETURNING "User".created_at, "User".updated_at
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00064s] (UUID('1761ab1e-d494-4f29-ab54-df3f647e547b'), 'testuser', 'Test', 'User', 'test@example.com', '$2b$15$OPj4Yu.fFbz32Bypc/181.NciSHUYzh3gTNXm80Uy.I3hVWEhfY1q', True, 'USER', False, 'GOOGLE_SANS')
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".id = $1::UUID
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00035s] (UUID('1761ab1e-d494-4f29-ab54-df3f647e547b'),)
+INFO     sqlalchemy.engine.Engine:base.py:1846 SELECT "User".id, "User".username, "User".first_name, "User".last_name, "User".email, "User".password_hash, "User".is_verified, "User".role, "User".dark_mode, "User".font_family, "User".created_at, "User".updated_at 
+FROM "User" 
+WHERE "User".email = $1::VARCHAR
+INFO     sqlalchemy.engine.Engine:base.py:1846 [generated in 0.00027s] ('test@example.com',)
+---------------------------- Captured stdout call -----------------------------
+DEBUG: get_current_user called. Token: None
+DEBUG: No token
+-------------------------- Captured stdout teardown ---------------------------
+2026-02-13 17:44:25,908 INFO sqlalchemy.engine.Engine ROLLBACK
+---------------------------- Captured log teardown ----------------------------
+INFO     sqlalchemy.engine.Engine:base.py:2713 ROLLBACK
+=========================== short test summary info ===========================
+FAILED tests/test_auth.py::test_get_me - assert 401 == 200
+FAILED tests/test_routines.py::test_create_routine - assert 401 == 201
+FAILED tests/test_routines.py::test_get_routines - assert 401 == 200
+FAILED tests/test_routines.py::test_get_routine_by_id - KeyError: 'id'
+FAILED tests/test_routines.py::test_update_routine - KeyError: 'id'
+FAILED tests/test_routines.py::test_delete_routine - KeyError: 'id'
+FAILED tests/test_tasks.py::test_create_task_for_routine - KeyError: 'id'
+FAILED tests/test_tasks.py::test_get_daily_tasks - KeyError: 'id'
+FAILED tests/test_tasks.py::test_complete_task - KeyError: 'id'
+FAILED tests/test_tasks.py::test_undo_complete_task - KeyError: 'id'
+=================== 10 failed, 4 passed in 73.38s (0:01:13) ===================
